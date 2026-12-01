@@ -1,2 +1,68 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Are you ECHS ready? Take the Quiz</title></head><body><p>Quiz pilot deployment is being prepared. Please return shortly.</p></body></html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Are you ECHS ready? Take the Quiz</title>
+<style>
+:root{--navy:#0b1f3a;--gold:#c6a45a;--paper:#f7f6f2;--ink:#203044;--line:#e2e6eb}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);font:16px Arial,sans-serif;color:var(--ink)}
+header{background:white;border-top:7px solid var(--gold);padding:8px max(18px,calc((100% - 980px)/2));display:flex;align-items:center;gap:14px}
+#logo{display:block;width:76px;height:76px;object-fit:contain;flex:none;border-radius:50%;overflow:hidden}.brand{color:var(--navy)}.brand strong{font-size:clamp(20px,3vw,30px)}.brand div{color:#9a762d;font-weight:bold;margin-top:7px}
+main{max-width:980px;margin:14px auto;padding:0 18px 24px}.credit{font-size:13px;color:#46566a;margin:0 0 12px}
+h1{font-size:clamp(23px,3.5vw,32px);color:var(--navy);margin:0 0 10px}h2{color:var(--navy);font-size:23px}
+.privacy{padding:9px 13px;background:white;border:1px solid var(--gold);border-left:5px solid var(--gold);border-radius:8px;color:var(--navy);font-weight:bold;margin:10px 0 14px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.card,.panel{background:white;border:1px solid var(--line);border-radius:12px;padding:16px;box-shadow:0 5px 18px #10243a0a}
+.card{display:flex;flex-direction:column;min-height:190px}.card h2{font-size:20px;line-height:1.4;margin:0 0 12px}.card p{color:#647386}
+button{border:0;border-radius:8px;padding:12px 18px;font-weight:bold;cursor:pointer}.primary{background:var(--navy);color:white}.secondary{background:#eee8d9;color:var(--navy);border:1px solid #d7c69b}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.card button{margin-top:auto;align-self:flex-start}
+.option{display:flex;gap:10px;padding:9px 12px;border:1px solid var(--line);border-radius:8px;margin:6px 0;cursor:pointer}.option input{accent-color:var(--navy);margin-top:3px}.option.chosen{border:2px solid var(--gold);background:#fffdf7}
+.meta{font-size:13px;color:#647386;font-weight:bold}.bar{height:8px;background:#e8e8e8;border-radius:9px;margin:12px 0 22px;overflow:hidden}.bar span{display:block;height:100%;background:var(--gold)}
+.feedback{padding:10px 12px;border-radius:9px;margin-top:10px;line-height:1.35;white-space:pre-line}.good{background:#edf6ef;border:1px solid #b8d8bf}.bad{background:#fff1ef;border:1px solid #e6beb8}
+.score{font-size:32px;color:var(--navy);font-weight:bold}.award{font-size:22px;font-weight:bold;color:var(--navy);margin:14px 0}
+[hidden]{display:none!important}
+@media(max-width:650px){header{padding:7px 12px}#logo{width:58px;height:58px}.grid{grid-template-columns:1fr}main{margin:10px auto;padding-bottom:16px}.card,.panel{padding:12px}.option{padding:8px 10px;margin:5px 0}.actions{margin-top:9px}button{padding:10px 14px}}
+</style></head><body>
+<header><img id="logo" alt="Helping Hands for ECHS logo"><div class="brand"><strong>Helping Hands for ECHS</strong><div>Are you ECHS ready? Take the Quiz</div></div></header>
+<main><p class="credit">Designed by Cdr V K Santhanam (Retd) - Helping Hands for ECHS</p>
+<section id="list"><h1>Are you ECHS ready? Take the Quiz</h1><div class="privacy">YOUR QUIZ RESULTS IS NOT SHARED WITH ANYONE</div>
+<div class="grid"><article class="card"><h2>Quiz # 1 - Category: Treatment at Empanelled Hospital</h2><p>10 Questions</p><button class="primary" onclick="intro(0)">SELECT QUIZ</button></article>
+<article class="card"><h2>Quiz # 2 - Category: Treatment at Polyclinic</h2><p>10 Questions</p><button class="primary" onclick="intro(1)">SELECT QUIZ</button></article></div></section>
+<section id="intro" hidden><div class="panel"><h1 id="introTitle"></h1><div class="privacy">YOUR QUIZ RESULTS IS NOT SHARED WITH ANYONE</div><p>10 Questions</p><p>Select one answer and submit to see the correct answer and explanation.</p><div class="actions"><button class="primary" onclick="start()">START THE QUIZ</button><button class="secondary" onclick="home()">SEE ALL QUIZZES</button></div></div></section>
+<section id="play" hidden><div class="panel"><div class="meta" id="meta"></div><div class="bar"><span id="bar" style="width:0%"></span></div><h1 id="stem"></h1><div id="choices"></div><div id="feedback" hidden></div><div class="actions"><button id="submit" class="primary" onclick="submit()">SUBMIT ANSWER</button><button id="next" class="primary" onclick="next()" hidden>NEXT QUESTION</button><button class="secondary" onclick="quit()">QUIT</button></div></div></section>
+<section id="result" hidden><div class="panel"><h1>Quiz result</h1><div class="award" id="award"></div><div class="score" id="score"></div><p>Correct answers out of questions attempted</p><div class="actions"><button class="primary" onclick="home()">HOME</button><button class="secondary" onclick="intro(lastQuiz)">TRY THIS QUIZ AGAIN</button></div></div></section>
+</main>
+<script>
+const data=[
+{title:"Quiz # 1 - Category: Treatment at Empanelled Hospital",q:[
+["How can you find an empanelled hospital near you?",["Only by visiting the polyclinic","Through the ECHS mobile app or the CO ECHS website","By asking any local hospital","Only by calling the Regional Centre"],1,"The ECHS mobile app and the CO ECHS website both show empanelled hospitals."],
+["Who gives you a referral to an empanelled hospital?",["Any Dr in Govt Hospital","The Medical Officer (Dr) at ECHS polyclinic","The empanelled hospital","The Regional Centre"],1,"Your polyclinic Medical Officer (Dr) gives the referral."],
+["Does a referral to an empanelled hospital have an expiry date?",["Yes, the validity is recorded in the referral","No, it never expires","Only for dependents Referral","Only for Emergency cases"],0,"The validity is recorded in the referral."],
+["Can you meet more than one specialist in OPD with one referral?",["No, one specialist only","Yes, up to 2","Yes, up to 3","Yes, any number"],2,"One referral can cover up to 3 specialists."],
+["An empanelled hospital is under “stop referral”. What does this mean for you?",["The hospital is closed to every Beneficiary","It will not treat ECHS patients with or without Referral","Emergency condition will not be treated","You pay for treatment & get reimbursement"],1,"A hospital under stop referral will not treat ECHS patients. Choose another empanelled hospital."],
+["Mr Nair is 72. Can he go to an empanelled hospital for OPD without a referral?",["Yes","No, a referral is always needed","Only dependents can go for OPD","Only in an emergency OPD is allowed"],0,"Beneficiaries above 70 can go for OPD without a referral."],
+["Who can help if you face a problem at an empanelled hospital?",["Only the hospital’s ECHS billing desk","The OIC of your polyclinic or the JD (HS) at your local Regional Centre","The Central Organisation ECHS Helpline","I don’t know?"],1,"Contact the OIC of your polyclinic or the JD (Hospital Services) at your Regional Centre."],
+["You paid for your treatment at an empanelled hospital because hospital asked for payment. Will ECHS reimburse it?",["Yes, in full","Yes, at ECHS rates","No Reimbursement is allowed","Yes, if the polyclinic agrees later"],2,"Paying and getting treated on your own is not reimbursable."],
+["A Beneficiary has sudden chest pain at 2 am. Is it a medical emergency?",["Yes","No, wait until morning","Only if it lasts an hour","Only if the polyclinic Dr says so"],0,"Any Likelyhood of a Loss of Life or Limb is considered as Emergency Medical Condition"],
+["In a medical emergency, can a beneficiary go to the nearest empanelled hospital without a referral?",["Yes","No, get a referral from nearest polyclinic","Call OIC Polyclinic & take approval","Only on weekends"],0,"In an emergency, go to the nearest empanelled hospital without a referral."]]},
+{title:"Quiz # 2 - Category: Treatment at Polyclinic",q:[
+["Under Non-Emergency the first place I need to go for treatment is",["Any Private Hospital","Any Military Hospital","Any Govt Hospital","ECHS Polyclinic"],3,"The ECHS Polyclinic is the first point of contact"],
+["Is ECHS Polyclinic open 7 days a week from Monday to Sunday ?",["No","YES","Closed only on Govt Holidays","Depends on OIC Polyclinic decision"],0,"Polyclinic is Open 6 days a week Monday to Saturday"],
+["Can I get obtain medicines from Polyclinic?",["Get medicines from Military Hospital","No","Yes","Buy from any Pharmacy and get 100 % reimbursement"],2,"Polyclinic Pharmacy will give you medicines as per Prescription"],
+["I am Spouse & 71 years old. Do I have Priority to meet a Dr ?",["Yes","No","I do not know","Depends on OIC Polyclinic orders"],0,"Female Beneficires above 70 Years have a Priority"],
+["Can I get treatment at a Polyclinic without a Valid ECHS Card or Temporary Slip?",["No","Yes","Yes With a Aadhar Card","Yes With a Service ID Card"],0,"Valid ECHS Card or Ty Slip is mandatory"],
+["I am a Male Beneficiary 73 years Old and holding a normal ECHS Card. Can I get Priority to meet the Dr at Polyclinic ?",["Yes","No","OIC will approve if I meet him","No Priority for anyone"],1,"Male Beneficiaries above 75 years have Priority for consultation at Polyclinic"],
+["Is there any formal meeting with Beneficiaries held at Polyclinic ?",["Yes","No","I do not Know?","It will be Helpful to start this"],0,"OIC polyclinic holds monthly meeting at Polyclinic with Beneficiaries"],
+["Am I required to submit Medicine Reimbursement claim to Parent Polyclinic?",["No","Submit to any polyclinic","Yes","ECHS does not allow Reimbursement"],2,"Reimbursement claims with original bills must be submitted to Parent Polyclinic"],
+["Can I change my Parent Polyclinic every month ?",["Yes every month","Yes every 3 months","Yes every 6 months","Cannot change Polyclinic anytime"],1,"Every 3 months Polyclinic can be changed online"],
+["Can each Beneficiary choose any Polyclinic as Parent Polyclinic?",["Yes","No","All Beneficiaries in a family must choose same Polyclinic always","I do not know"],0,"Each Beneficiary can choose any Polyclinic as Parent Polyclinic"]]}
+];
+let qi=0,idx=0,points=0,attempted=0,choice=null,locked=false,lastQuiz=0;
+function page(id){["list","intro","play","result"].forEach(x=>document.getElementById(x).hidden=x!==id);window.scrollTo(0,0)}
+function home(){page("list")}
+function intro(i){qi=i;lastQuiz=i;document.getElementById("introTitle").textContent=data[i].title;page("intro")}
+function start(){idx=0;points=0;attempted=0;render()}
+function render(){choice=null;locked=false;let q=data[qi].q[idx];document.getElementById("meta").textContent=`Question ${idx+1} of 10  |  Score: ${points}`;document.getElementById("bar").style.width=(idx*10)+"%";document.getElementById("stem").textContent=q[0];let c=document.getElementById("choices");c.replaceChildren();q[1].forEach((v,i)=>{let l=document.createElement("label");l.className="option";let r=document.createElement("input");r.type="radio";r.name="answer";r.onchange=()=>{if(!locked){choice=i;document.querySelectorAll(".option").forEach(n=>n.classList.remove("chosen"));l.classList.add("chosen")}};let s=document.createElement("span");s.textContent=""+String.fromCharCode(65+i)+". "+v;l.append(r,s);c.append(l)});document.getElementById("feedback").hidden=true;document.getElementById("submit").hidden=false;document.getElementById("next").hidden=true;page("play")}
+function submit(){if(choice===null||locked){if(choice===null)alert("Please select one answer.");return}locked=true;attempted++;let q=data[qi].q[idx],ok=choice===q[2];if(ok)points++;document.querySelectorAll('input[name="answer"]').forEach(x=>x.disabled=true);let f=document.getElementById("feedback");f.hidden=false;f.className="feedback "+(ok?"good":"bad");f.textContent=(ok?"Your answer is correct. ":"Your answer is incorrect. ")+"Correct Answer: "+String.fromCharCode(65+q[2])+"\n"+q[3];document.getElementById("meta").textContent=`Question ${idx+1} of 10  |  Score: ${points}`;document.getElementById("bar").style.width=((idx+1)*10)+"%";document.getElementById("submit").hidden=true;document.getElementById("next").textContent=(idx===9?"VIEW SCORE":"NEXT QUESTION");document.getElementById("next").hidden=false}
+function next(){if(!locked)return;if(idx<9){idx++;render()}else result()}
+function quit(){if(attempted===0){home();return}result()}
+function result(){let p=attempted?points/attempted*100:0;document.getElementById("award").textContent=p>=70?"🏆 ECHS CHAMPION":p>=30?"🏅 ECHS ACHIEVER":"🌱 ECHS LEARNER";document.getElementById("score").textContent=points+" / "+attempted;page("result")}
+(async()=>{try{let t=await fetch("https://echscoregroup.github.io/ECHSHELP/").then(r=>r.text());let m=t.match(/<img class="logo" src="(data:image\/png;base64,[^"]+)"/);if(m)document.getElementById("logo").src=m[1];else document.getElementById("logo").hidden=true}catch(e){document.getElementById("logo").hidden=true}})();
+</script></body></html>
